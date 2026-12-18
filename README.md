@@ -16,13 +16,13 @@ The application includes account summaries, internal and external transfers, bil
 
 | Technology | Application in the Project |
 | --- | --- |
-| React 18 | Component-based user interface |
+| React | Component-based user interface |
 | React Router | Application navigation and protected routes |
 | Vite | Frontend development and production builds |
-| Bootstrap 5 / Custom CSS | Responsive styling and layouts |
+| CSS | Responsive styling and layouts |
 | JavaScript (JSX) | Frontend application logic |
-| Node.js & Express | REST API and backend services |
-| MongoDB & Mongoose | Database models and persistent data |
+| Node.js  | REST API and backend services |
+| MongoDB | Database models and persistent data |
 | GitHub Actions | GitHub Pages deployment workflow |
 | Git & GitHub | Version control and repository hosting |
 
