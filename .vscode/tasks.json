@@ -122,6 +122,62 @@
 			"command": "git init; git add .; git commit -m 'Initial Banking System commit'; git branch -M main; gh repo create banking-system --public --source=. --remote=origin --push",
 			"isBackground": false,
 			"problemMatcher": []
+		},
+		{
+			"label": "Install GitHub CLI",
+			"type": "shell",
+			"command": "winget install --id GitHub.cli -e --accept-package-agreements --accept-source-agreements",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Check GitHub CLI installer",
+			"type": "shell",
+			"command": "where.exe gh; where.exe winget; where.exe choco",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Check GitHub CLI",
+			"type": "shell",
+			"command": "Get-Command gh -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Source; Get-Command winget -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Source; Get-Command choco -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Source",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Verify GitHub CLI and auth",
+			"type": "shell",
+			"command": "$gh = Get-Command gh -ErrorAction SilentlyContinue; if ($null -eq $gh) { Write-Output 'GH_MISSING' } else { & gh --version; & gh auth status }",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Locate GitHub CLI",
+			"type": "shell",
+			"command": "Get-ChildItem \"$env:LOCALAPPDATA\\GitHubCLI\", \"$env:ProgramFiles\\GitHub CLI\", \"$env:ProgramFiles(x86)\\GitHub CLI\" -Filter gh.exe -Recurse -ErrorAction SilentlyContinue | Select-Object -ExpandProperty FullName",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Locate GitHub CLI executable",
+			"type": "shell",
+			"command": "Get-ChildItem 'C:\\Program Files\\GitHub CLI','C:\\Program Files (x86)\\GitHub CLI','$env:LOCALAPPDATA\\GitHubCLI' -Filter gh.exe -Recurse -ErrorAction SilentlyContinue | Select-Object -ExpandProperty FullName",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Check repository remotes",
+			"type": "shell",
+			"command": "git status --short --branch; git remote -v",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Push Banking System to GitHub",
+			"type": "shell",
+			"command": "git add .; git commit -m 'Update project configuration' 2>$null; git remote remove origin 2>$null; git remote add origin 'https://github.com/sayanxdev-ai/banking-system.git'; git push -u origin main",
+			"isBackground": false,
+			"problemMatcher": []
 		}
 	]
 }
