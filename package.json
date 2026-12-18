@@ -1,0 +1,12 @@
+{
+  "name": "corporate-banking-portal",
+  "private": true,
+  "scripts": {
+    "setup": "node setup.js",
+    "seed": "npm --prefix server run seed",
+    "start": "concurrently \"npm --prefix server start\" \"npm --prefix client start\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

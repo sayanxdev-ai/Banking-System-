@@ -1,0 +1,127 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Start Corporate Banking Portal",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"start"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "Setup Corporate Banking Portal",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"setup"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Start Client",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"--prefix",
+				"client",
+				"start"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "Start API",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"--prefix",
+				"server",
+				"start"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "Seed Database",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"--prefix",
+				"server",
+				"run",
+				"seed"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Start MongoDB Service",
+			"type": "shell",
+			"command": "net",
+			"args": [
+				"start",
+				"MongoDB"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Start MongoDB with sc.exe",
+			"type": "shell",
+			"command": "C:\\Windows\\System32\\sc.exe",
+			"args": [
+				"start",
+				"MongoDB"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Add Embedded MongoDB",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"--prefix",
+				"server",
+				"install",
+				"mongodb-memory-server"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Build Client",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"--prefix",
+				"client",
+				"run",
+				"build"
+			],
+			"isBackground": false,
+			"problemMatcher": [
+				"$tsc"
+			]
+		},
+		{
+			"label": "Create and publish Banking System repository",
+			"type": "shell",
+			"command": "git init && git add . && git commit -m \"Initial Banking System commit\" && git branch -M main && gh repo create banking-system --public --source=. --remote=origin --push",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Publish Banking System repository retry",
+			"type": "shell",
+			"command": "git init; git add .; git commit -m 'Initial Banking System commit'; git branch -M main; gh repo create banking-system --public --source=. --remote=origin --push",
+			"isBackground": false,
+			"problemMatcher": []
+		}
+	]
+}
